@@ -1,0 +1,25 @@
+{
+  "name": "daily-task-tracker",
+  "version": "1.0.0",
+  "description": "Web-based Daily Task Tracker converted from C++ system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "task-tracker",
+    "nodejs",
+    "express",
+    "productivity"
+  ],
+  "author": "Dhruvi",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "body-parser": "^1.20.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

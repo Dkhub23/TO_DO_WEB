@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="dashboard-page">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="logo-icon">✦</div>
+      Task<span class="nav-brand-accent">Flow</span>
+    </div>
+    <div class="nav-right">
+      <div class="welcome-chip">Welcome back, <strong id="nav-username">—</strong></div>
+      <button class="btn-theme" id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">☀️</button>
+      <button class="btn-logout" onclick="handleLogout()">
+        <span>↩</span> Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div class="dash-content">
+
+    <!-- Stats -->
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-card total">
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card done">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value" id="stat-done">0</div>
+      </div>
+      <div class="stat-card pending">
+        <div class="stat-label">Pending</div>
+        <div class="stat-value" id="stat-pending">0</div>
+      </div>
+      <div class="stat-card expired">
+        <div class="stat-label">Expired</div>
+        <div class="stat-value" id="stat-expired">0</div>
+      </div>
+    </div>
+
+    <!-- Productivity bar -->
+    <div class="productivity-section">
+      <div class="prod-header">
+        <h3>🎯 Productivity Score</h3>
+        <div class="prod-pct" id="prod-pct">0%</div>
+      </div>
+      <div class="prod-bar">
+        <div class="prod-fill" id="prod-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="dash-grid">
+
+      <!-- Add Task -->
+      <div class="add-card">
+        <h2><span class="icon">＋</span> Add New Task</h2>
+        <form class="add-form" id="add-task-form" onsubmit="handleAddTask(event)">
+          <div id="add-alert" class="alert hidden"></div>
+          <div class="field">
+            <label>Task Name</label>
+            <input type="text" id="task-name" placeholder="e.g. Finish report" required />
+          </div>
+          <div class="field">
+            <label>Deadline</label>
+            <input type="datetime-local" id="task-deadline" required />
+          </div>
+          <button type="submit" class="btn-add" id="add-task-btn">
+            <span>＋</span> Add Task
+          </button>
+        </form>
+      </div>
+
+      <!-- Task Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <h2>📋 My Tasks <span class="task-count" id="task-count">0 tasks</span></h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task Name</th>
+                <th>Deadline</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="task-tbody"></tbody>
+          </table>
+          <div class="empty-state hidden" id="empty-state">
+            <div class="empty-icon">🗒️</div>
+            <p>No tasks yet. Add your first task to get started!</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toast-container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

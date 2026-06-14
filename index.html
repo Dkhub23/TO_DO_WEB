@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="auth-page">
+  <div class="auth-card">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="logo-icon">✦</div>
+      <span>Task<em>Flow</em></span>
+      <button class="btn-theme" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme" style="margin-left:auto">☀️</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-login"   onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn"        id="tab-register" onclick="switchTab('register')">Create Account</button>
+    </div>
+
+    <!-- Alert -->
+    <div id="auth-alert" class="alert hidden"></div>
+
+    <!-- Login Form -->
+    <form class="auth-form" id="login-form" onsubmit="handleLogin(event)">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="login-username" placeholder="your username" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn-primary" id="login-btn">Sign In →</button>
+    </form>
+
+    <!-- Register Form -->
+    <form class="auth-form hidden" id="register-form" onsubmit="handleRegister(event)">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="reg-username" placeholder="choose a username" autocomplete="username" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="••••••••" autocomplete="new-password" required />
+      </div>
+      <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" id="reg-confirm" placeholder="••••••••" autocomplete="new-password" required />
+      </div>
+      <button type="submit" class="btn-primary" id="register-btn">Create Account →</button>
+    </form>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
